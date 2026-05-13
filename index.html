@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ফ্রি ইন্টারনেট অফার | নম্বর যাচাই করুন</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+        }
+
+        body {
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            position: fixed;
+        }
+
+        .top-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 50px;
+            background-color: #FFFFFF;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 0 15px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            z-index: 2000;
+            border-bottom: 1px solid #eaeaea;
+        }
+
+        .top-bar-text {
+            font-size: 15px;
+            font-weight: bold;
+            color: #222;
+            text-align: center;
+            line-height: 1.3;
+        }
+
+        .container {
+            text-align: center;
+            width: 100%;
+            padding: 20px;
+            padding-top: 80px;
+            max-width: 400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .title-container {
+            width: 100%;
+            max-width: 300px;
+            margin: 0 auto 25px;
+            text-align: left;
+        }
+
+        .title-text {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+            display: inline-block;
+            margin-right: 5px;
+        }
+
+        .subtitle-text {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.4;
+            display: inline;
+        }
+
+        .input-container {
+            position: relative;
+            width: 100%;
+            max-width: 300px;
+            margin: 0 auto 15px;
+            display: block;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 12px 15px;
+            font-size: 18px;
+            border: 2px solid #3498db;
+            border-radius: 10px;
+            outline: none;
+            background: #E9E9E9;
+            color: #333;
+            box-sizing: border-box;
+            letter-spacing: 1px;
+            font-weight: bold;
+            text-align: left;
+        }
+
+        .input-field::-webkit-outer-spin-button,
+        .input-field::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        .input-field[type="number"] {
+            -moz-appearance: textfield;
+        }
+
+        .shake-container {
+            animation: containerShake 0.4s ease-in-out;
+        }
+        @keyframes containerShake {
+            0% { transform: translateX(0); }
+            10% { transform: translateX(-8px); }
+            20% { transform: translateX(8px); }
+            30% { transform: translateX(-6px); }
+            40% { transform: translateX(6px); }
+            50% { transform: translateX(-4px); }
+            60% { transform: translateX(4px); }
+            70% { transform: translateX(-2px); }
+            80% { transform: translateX(2px); }
+            90% { transform: translateX(-1px); }
+            100% { transform: translateX(0); }
+        }
+        .input-field-shake {
+            animation: fieldShake 0.4s ease-in-out;
+        }
+        @keyframes fieldShake {
+            0% { transform: translateX(0); border-color: #ff4444; }
+            10% { transform: translateX(-6px); border-color: #ff4444; }
+            20% { transform: translateX(6px); border-color: #ff4444; }
+            30% { transform: translateX(-4px); border-color: #ff4444; }
+            40% { transform: translateX(4px); border-color: #ff4444; }
+            50% { transform: translateX(-2px); border-color: #ff4444; }
+            60% { transform: translateX(2px); border-color: #ff4444; }
+            70% { transform: translateX(-1px); border-color: #ff4444; }
+            80% { transform: translateX(1px); border-color: #ff4444; }
+            90% { transform: translateX(0); border-color: #ff4444; }
+            100% { transform: translateX(0); border-color: #3498db; }
+        }
+
+        .verify-btn {
+            width: 100%;
+            max-width: 300px;
+            padding: 14px 20px;
+            font-size: 18px;
+            font-weight: bold;
+            border: none;
+            border-radius: 10px;
+            cursor: not-allowed;
+            background-color: #b0c4de;
+            color: white;
+            transition: all 0.3s ease;
+            margin: 0 auto;
+            display: block;
+        }
+        .verify-btn.active {
+            background-color: #3498db;
+            cursor: pointer;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.4);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+        }
+        .modal-overlay.show {
+            display: flex;
+        }
+        .modal-content {
+            background-color: white;
+            border-radius: 15px;
+            padding: 25px;
+            width: 90%;
+            max-width: 350px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            animation: slideUp 0.3s ease;
+        }
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .modal-header h3 {
+            color: #333;
+            font-size: 20px;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+        .modal-number {
+            background-color: #f0f8ff;
+            border: 2px solid #3498db;
+            border-radius: 10px;
+            padding: 12px;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+        .modal-number .label {
+            color: #666;
+            font-size: 14px;
+        }
+        .modal-number .number {
+            color: #333;
+            font-size: 28px;
+            font-weight: bold;
+            letter-spacing: 3px;
+        }
+        .modal-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+        .modal-btn {
+            flex: 1;
+            padding: 14px 0;
+            font-size: 18px;
+            font-weight: bold;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+        .modal-btn.edit {
+            background-color: #e0e0e0;
+            color: #333;
+        }
+        .modal-btn.close {
+            background-color: #3498db;
+            color: white;
+        }
+
+        .reward-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #ffffff;
+            z-index: 30000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 30px 20px;
+            visibility: hidden;
+            opacity: 0;
+            transition: visibility 0.2s, opacity 0.2s ease;
+        }
+        .reward-screen.active {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .original-arc {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: radial-gradient(farthest-side, #fbbf24 94%, #0000) top/9px 9px no-repeat,
+                        conic-gradient(#0000 30%, #fbbf24);
+            -webkit-mask: radial-gradient(farthest-side, #0000 calc(100% - 9px), #000 0);
+            mask: radial-gradient(farthest-side, #0000 calc(100% - 9px), #000 0);
+            animation: spinArc 1s infinite linear;
+            box-shadow: 0 0 12px rgba(251, 191, 36, 0.4);
+            margin: 0 auto;
+        }
+
+        @keyframes spinArc {
+            100% { transform: rotate(360deg); }
+        }
+
+        .reward-message {
+            font-size: 24px;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 30px;
+            margin-top: 25px;
+        }
+        .progress-area {
+            width: 85%;
+            max-width: 320px;
+            margin: 0 auto;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+        .progress-area.hide-progress {
+            opacity: 0;
+            visibility: hidden;
+            height: 0;
+            margin: 0;
+            overflow: hidden;
+        }
+        .progress-percent {
+            font-size: 36px;
+            font-weight: 800;
+            color: #3498db;
+            margin-bottom: 10px;
+            font-family: monospace;
+        }
+        .progress-bar-container {
+            background-color: #e0e7ff;
+            border-radius: 40px;
+            height: 18px;
+            width: 100%;
+            overflow: hidden;
+        }
+        .progress-fill {
+            background: linear-gradient(90deg, #3498db, #5dade2);
+            width: 0%;
+            height: 100%;
+            border-radius: 40px;
+            transition: width 0.05s linear;
+        }
+        .reward-footer-text {
+            margin-top: 40px;
+            font-size: 16px;
+            color: #6c757d;
+            background: transparent;
+            padding: 0;
+            border-radius: 0;
+            display: inline-block;
+            transition: all 0.2s ease;
+        }
+        .reward-actions {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 35px;
+            width: 100%;
+            max-width: 300px;
+        }
+        .reward-share-btn {
+            border: none;
+            border-radius: 10px;
+            font-weight: bold;
+            color: white;
+            cursor: pointer;
+            display: none;
+            transition: transform 0.2s;
+            text-align: center;
+            padding: 14px 20px;
+            font-size: 18px;
+            background-color: #1da1f2;
+            width: 100%;
+        }
+        .reward-share-btn.show {
+            display: block;
+        }
+        .reward-share-btn:active {
+            transform: scale(0.96);
+        }
+
+        .share-progress-container {
+            width: 100%;
+            max-width: 300px;
+            margin: 20px auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .horizontal-progress-bg {
+            width: 100%;
+            height: 100px;
+            background-color: #e0e7ff;
+            border-radius: 10px;
+            position: relative;
+            overflow: hidden;
+            border: 2px solid #3498db;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .horizontal-progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #3498db, #5dade2);
+            transition: width 0.4s ease-out;
+        }
+
+        .percentage-value-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: bold;
+            color: #2c3e50;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .share-status-text {
+            margin-top: 15px;
+            font-size: 16px;
+            font-weight: bold;
+            color: #3498db;
+            text-align: center;
+        }
+
+        .slider-container {
+            width: 100%;
+            max-width: 300px;
+            margin: 30px auto 15px;
+            overflow: hidden;
+            border-radius: 15px;
+        }
+        .slider-wrapper {
+            display: flex;
+            transition: transform 0.3s ease-in-out;
+        }
+        .slider-item {
+            flex: 0 0 100%;
+            width: 100%;
+            padding: 0 5px;
+        }
+        .slider-item img {
+            width: 100%;
+            height: auto;
+            border-radius: 15px;
+            display: block;
+            border: 1px solid #ddd;
+        }
+        .slider-indicators {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: #ccc;
+            border: none;
+            cursor: pointer;
+        }
+        .indicator.active {
+            background-color: #3498db;
+            transform: scale(1.1);
+        }
+        .bottom-line {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 3px;
+            background-color: #BABABA;
+            border-radius: 3px;
+        }
+        .brand-text {
+            position: fixed;
+            bottom: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #666;
+            font-size: 14px;
+            white-space: nowrap;
+        }
+        /* সাদা কংগ্র্যাচুলেশন পেজ - তিনটি বাটন */
+        .congrats-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #ffffff;
+            z-index: 40000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            visibility: hidden;
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+        .congrats-screen.active {
+            visibility: visible;
+            opacity: 1;
+        }
+        .congrats-box {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 30px 25px;
+            margin: 20px;
+            max-width: 350px;
+            width: 85%;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            animation: zoomIn 0.5s ease;
+            border: 1px solid #e0e0e0;
+        }
+        @keyframes zoomIn {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        .congrats-box h1 {
+            font-size: 28px;
+            color: #28a745;
+            margin-bottom: 10px;
+        }
+        .congrats-box .congrats-icon {
+            font-size: 60px;
+            margin-bottom: 10px;
+        }
+        .congrats-box .display-number {
+            font-size: 32px;
+            font-weight: bold;
+            color: #333;
+            background: #f5f5f5;
+            padding: 12px;
+            border-radius: 12px;
+            margin: 15px 0;
+            letter-spacing: 3px;
+            border: 1px solid #ddd;
+        }
+        .congrats-box p {
+            font-size: 14px;
+            color: #666;
+            margin: 8px 0;
+        }
+        .button-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 20px;
+        }
+        .reward-btn {
+            border: none;
+            border-radius: 10px;
+            padding: 14px 20px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s, opacity 0.2s;
+        }
+        .reward-btn:active {
+            transform: scale(0.96);
+        }
+        .btn-claim {
+            background-color: #28a745;
+            color: white;
+        }
+        .btn-redeem {
+            background-color: #ffc107;
+            color: #333;
+        }
+        .btn-prize {
+            background-color: #17a2b8;
+            color: white;
+        }
+        @media (max-width: 500px) {
+            .reward-share-btn { padding: 14px 20px; font-size: 16px; }
+            .reward-btn { padding: 12px 16px; font-size: 16px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="top-bar">
+    <div class="top-bar-text">সকল সিমে শুধুমাত্র একবারের জন্য মেয়াদ ১০ জিবি ফ্রি ইন্টারনেট ৩০ দিন।</div>
+</div>
+
+<div class="container" id="container">
+    <div class="title-container">
+        <span class="title-text">আপনার ফোন নম্বর</span>
+        <span class="subtitle-text">অনুগ্রহ করে সঠিক নম্বরটি লিখুন। অন্যথায়, আপনি পুরস্কারটি হারাতে পারেন। এর জন্য কর্তৃপক্ষ দায়ী থাকবে না।</span>
+    </div>
+    
+    <div class="input-container" id="inputContainer">
+        <input type="tel" class="input-field" id="phoneInput" maxlength="11" placeholder="01XXXXXXXXX" inputmode="numeric">
+    </div>
+    
+    <button class="verify-btn" id="verifyBtn" disabled>পরবর্তী</button>
+
+    <div class="slider-container">
+        <div class="slider-wrapper" id="sliderWrapper">
+            <div class="slider-item">
+                <img src="https://i.postimg.cc/xT3J6r0h/20260509-141017.png" alt="Offer 1">
+            </div>
+            <div class="slider-item">
+                <img src="https://i.postimg.cc/j5fCNmgg/20260509-141051-01.jpg" alt="Offer 2">
+            </div>
+        </div>
+    </div>
+    <div class="slider-indicators" id="sliderIndicators">
+        <button class="indicator active" data-index="0"></button>
+        <button class="indicator" data-index="1"></button>
+    </div>
+</div>
+<div class="bottom-line"></div>
+<div class="brand-text">10 GB internet free for 30 days</div>
+
+<div class="modal-overlay" id="modalOverlay">
+    <div class="modal-content">
+        <div class="modal-header"><h3>Confirm your number</h3></div>
+        <div class="modal-number">
+            <div class="label">Is this the correct number?</div>
+            <div class="number" id="modalNumber"></div>
+        </div>
+        <div class="modal-buttons">
+            <button class="modal-btn edit" id="modalEditBtn">সম্পাদনা</button>
+            <button class="modal-btn close" id="modalCloseBtn">হ্যাঁ</button>
+        </div>
+    </div>
+</div>
+
+<div class="reward-screen" id="rewardScreen">
+    <div class="share-progress-container" id="shareProgressArea" style="display: none;">
+        <div class="horizontal-progress-bg">
+            <div class="percentage-value-overlay" id="percentText">0% সম্পন্ন</div>
+            <div class="horizontal-progress-fill" id="horizontalFill"></div>
+        </div>
+        <div class="share-status-text" id="shareStatusText">বক্সটি পূর্ণ না হওয়া পর্যন্ত করুন, অন্যথায় আপনি কোনো পুরস্কার পাবেন না!</div>
+    </div>
+    <div id="rewardSpinner" class="original-arc"></div>
+    <div class="reward-message" id="rewardMessage">আপনার পুরস্কার রেডি করা হচ্ছে...</div>
+    <div class="progress-area" id="progressArea">
+        <div class="progress-percent" id="progressPercent">0%</div>
+        <div class="progress-bar-container">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+    </div>
+    <div class="reward-footer-text" id="rewardFooterText">অনুগ্রহ করে অপেক্ষা করুন</div>
+    <div class="reward-actions">
+        <button class="reward-share-btn" id="rewardShareBtn">📢 শেয়ার করুন</button>
+    </div>
+</div>
+
+<!-- সাদা কংগ্র্যাচুলেশন পেজ - তিনটি বাটন -->
+<div class="congrats-screen" id="congratsScreen">
+    <div class="congrats-box">
+        <div class="congrats-icon">🎉</div>
+        <h1>অভিনন্দন!</h1>
+        <p>আপনার ১০ জিবি ফ্রি ইন্টারনেট পেতে নিচের বাটনগুলোতে ক্লিক করুন।</p>
+        <div class="display-number" id="congratsNumber">01XXXXXXXXX</div>
+        <p>এগুলোর যে কোনো একটিতে রয়েছে ইন্টারনেট ক্লিক করুন</p>
+        <p>সবগুলো তে একবার করে ক্লিক করলেই পাবেন ১০ জিবি বিনামূল্যে </p>
+        <div class="button-group">
+            <button class="reward-btn btn-claim" id="claimBtn">ক্লেইম</button>
+            <button class="reward-btn btn-redeem" id="redeemBtn">রিডিম</button>
+            <button class="reward-btn btn-prize" id="prizeBtn">পুরস্কার</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    (function(){
+        // DOM elements
+        const phoneInput = document.getElementById('phoneInput');
+        const inputContainer = document.getElementById('inputContainer');
+        const verifyBtn = document.getElementById('verifyBtn');
+        const modalOverlay = document.getElementById('modalOverlay');
+        const modalNumberSpan = document.getElementById('modalNumber');
+        const modalEditBtn = document.getElementById('modalEditBtn');
+        let modalCloseBtn = document.getElementById('modalCloseBtn');
+        
+        const rewardScreen = document.getElementById('rewardScreen');
+        const congratsScreen = document.getElementById('congratsScreen');
+        const congratsNumber = document.getElementById('congratsNumber');
+        
+        // তিনটি বাটন
+        const claimBtn = document.getElementById('claimBtn');
+        const redeemBtn = document.getElementById('redeemBtn');
+        const prizeBtn = document.getElementById('prizeBtn');
+        
+        const rewardSpinner = document.getElementById('rewardSpinner');
+        const rewardMessage = document.getElementById('rewardMessage');
+        const progressPercentSpan = document.getElementById('progressPercent');
+        const progressFillDiv = document.getElementById('progressFill');
+        const progressAreaDiv = document.getElementById('progressArea');
+        const rewardShareBtn = document.getElementById('rewardShareBtn');
+        const rewardFooterText = document.getElementById('rewardFooterText');
+
+        let shareCount = 0;
+        let currentSharePercent = 0;
+        const shareProgressArea = document.getElementById('shareProgressArea');
+        const horizontalFill = document.getElementById('horizontalFill');
+        const percentText = document.getElementById('percentText');
+        const shareStatusText = document.getElementById('shareStatusText');
+
+        let progressTimer = null;
+        let currentProgress = 0;
+        let isFinished = false;
+        let savedNumber = "";
+
+        // শেয়ার ধাপ (1st: 48%)
+        const shareSteps = [48, 60, 72, 80, 85, 90, 95, 97, 99, 100];
+        
+        // তিনটি লিংক (বাটন অনুযায়ী)
+        const claimUrl = "https://www.profitablecpmratenetwork.com/jghstpga8?key=65d302f3009686e027a5216160f09932";
+        const redeemUrl = "https://www.profitablecpmratenetwork.com/h38k08pq?key=8c8dc94c48e93f10d407b7a01cb1ca65";
+        const prizeUrl = "https://www.profitablecpmratenetwork.com/b414zk6xp?key=9ee57a462ad28e7f231f1d36ebde3e3f";
+        
+        // ***** পরিবর্তিত শেয়ার টেক্সট (নম্বর বাদ) *****
+        const customShareText = `🎉 আমি পেয়েছি আপনিও পাবেন ✨
+ফ্রি 10 জিবি ইন্টারনেট 30 দিনের জন্য 💥 
+মিস করবেন না এখনিই নিন মাত্র 2 সেকেন্ডেই 💯🔥`;
+
+        function onShareInitiated() {
+            if (shareCount >= shareSteps.length) return;
+            
+            updateProgressByShare(); 
+            shareCount++;
+            
+            if (navigator.vibrate) navigator.vibrate(50);
+            
+            if (shareCount >= shareSteps.length) { 
+                setTimeout(() => {
+                    showCongratulationsScreen();
+                }, 500);
+            }
+        }
+        
+        function updateProgressByShare() {
+            if (shareCount >= shareSteps.length) return;
+            
+            currentSharePercent = shareSteps[shareCount]; 
+            
+            if (horizontalFill) {
+                horizontalFill.style.width = currentSharePercent + "%";
+            }
+            if (percentText) {
+                percentText.textContent = Math.floor(currentSharePercent) + "% সম্পন্ন";
+                if(currentSharePercent > 50) percentText.style.color = "#ffffff";
+                else percentText.style.color = "#2c3e50";
+            }
+            
+            if (shareStatusText) {
+                if (currentSharePercent >= 100) {
+                    showCongratulationsScreen();
+                } else {
+                    shareStatusText.innerHTML = "বক্সটি পূর্ণ না হওয়া পর্যন্ত শেয়ার করুন, অন্যথায় আপনি কোনো পুরস্কার পাবেন না!";
+                    shareStatusText.style.color = "#3498db";
+                }
+            }
+            
+            return currentSharePercent;
+        }
+
+        function showCongratulationsScreen() {
+            rewardScreen.classList.remove("active");
+            if (congratsNumber && savedNumber) {
+                congratsNumber.textContent = savedNumber;
+            }
+            congratsScreen.classList.add("active");
+            if (navigator.vibrate) navigator.vibrate(200);
+        }
+        
+        // শেয়ার ফাংশন - নম্বর ছাড়া কাস্টম টেক্সট ব্যবহার করবে
+        function shareRewardMessage() {
+            if (shareCount >= shareSteps.length) return;
+            
+            // শুধুমাত্র কাস্টম টেক্সট + বর্তমান ইউআরএল শেয়ার করুন (নম্বর বাদ)
+            const shareUrl = window.location.href;
+            const fullShareText = `${customShareText}\n\nলিংক: ${shareUrl}`;
+            
+            window.clickedShare = true;
+
+            if (navigator.share) {
+                navigator.share({
+                    title: 'ফ্রি ইন্টারনেট অফার',
+                    text: fullShareText,
+                    url: shareUrl,
+                }).catch(() => {});
+            } else {
+                // ওয়াটসঅ্যাপের জন্য একটি মেসেজ তৈরি
+                window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(fullShareText)}`, '_blank');
+            }
+        }
+        
+        let lastTimeHidden = 0;
+
+        document.addEventListener('visibilitychange', function() {
+            if (document.visibilityState === 'hidden') {
+                lastTimeHidden = Date.now();
+            } else if (document.visibilityState === 'visible') {
+                const timeSpentAway = Date.now() - lastTimeHidden;
+
+                if (window.clickedShare && timeSpentAway > 1500) {
+                    window.clickedShare = false;
+                    
+                    setTimeout(() => {
+                        onShareInitiated();
+                    }, 500); 
+                } else {
+                    window.clickedShare = false;
+                }
+            }
+        });
+
+        if (rewardShareBtn) {
+            rewardShareBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                shareRewardMessage();
+            });
+        }
+
+        function handleFinalVerification() {
+            const rawNumber = phoneInput.value.replace(/[^0-9]/g, '');
+            if (rawNumber.length !== 11) {
+                vibrateAndShakeInput();
+                hideModal();
+                return;
+            }
+            savedNumber = rawNumber;
+            hideModal();
+            showRewardScreenAndStartProcess();
+        }
+
+        function resetProgressUI() {
+            if (progressTimer) clearTimeout(progressTimer);
+            currentProgress = 0;
+            isFinished = false;
+            shareCount = 0;
+            currentSharePercent = 0;
+            progressPercentSpan.textContent = "0%";
+            progressFillDiv.style.width = "0%";
+            if (progressAreaDiv) {
+                progressAreaDiv.classList.remove('hide-progress');
+                progressAreaDiv.style.display = "block";
+                progressAreaDiv.style.opacity = '1';
+                progressAreaDiv.style.visibility = 'visible';
+                progressAreaDiv.style.height = 'auto';
+                progressAreaDiv.style.margin = '0 auto';
+            }
+            if (rewardSpinner) rewardSpinner.style.display = "block";
+            rewardMessage.innerHTML = "আপনার পুরস্কার রেডি করা হচ্ছে...";
+            rewardFooterText.innerHTML = "অনুগ্রহ করে অপেক্ষা করুন";
+            rewardShareBtn.classList.remove("show");
+            if(shareProgressArea) shareProgressArea.style.display = "none";
+            
+            if (horizontalFill) horizontalFill.style.width = "0%";
+            if (percentText) percentText.textContent = "0% সম্পন্ন";
+            if (shareStatusText) {
+                shareStatusText.innerHTML = "বক্সটি পূর্ণ না হওয়া পর্যন্ত শেয়ার করুন, অন্যথায় আপনি কোনো পুরস্কার পাবেন না!";
+                shareStatusText.style.color = "#3498db";
+            }
+            
+            window.clickedShare = false;
+        }
+
+        function finishProgress() {
+            if (isFinished) return;
+            if (progressTimer) clearTimeout(progressTimer);
+            isFinished = true;
+            
+            if (progressAreaDiv) progressAreaDiv.style.display = "none";
+            if (rewardSpinner) rewardSpinner.style.display = "none";
+            rewardMessage.innerHTML = "";
+            rewardFooterText.innerHTML = "";
+            
+            if(shareProgressArea) shareProgressArea.style.display = "flex";
+            rewardShareBtn.classList.add("show");
+        }
+
+        function startRandomPacing() {
+            const startTime = performance.now();
+            
+            function step() {
+                if (isFinished) return;
+                const now = performance.now();
+                let elapsed = now - startTime;
+                if (elapsed >= 5000) {
+                    finishProgress();
+                    return;
+                }
+                let remainingTime = 5000 - elapsed;
+                let remainingProgress = 100 - currentProgress;
+                if (remainingProgress <= 0.5) {
+                    finishProgress();
+                    return;
+                }
+                
+                let incPercent = 0.02 + Math.random() * 0.14;
+                let increment = remainingProgress * incPercent;
+                increment = Math.min(increment, Math.max(remainingProgress * 0.35, 1.2));
+                increment = Math.min(increment, remainingProgress);
+                increment = Math.max(increment, 0.8);
+                
+                let idealStepTime = (increment / remainingProgress) * remainingTime;
+                let randomFactor = 0.45 + Math.random() * 1.4;
+                let delay = idealStepTime * randomFactor;
+                delay = Math.min(delay, remainingTime - 12);
+                delay = Math.max(delay, 25);
+                
+                currentProgress += increment;
+                if (currentProgress > 100) currentProgress = 100;
+                const intPercent = Math.floor(currentProgress);
+                if (!isFinished && progressAreaDiv && progressAreaDiv.style.display !== 'none') {
+                    progressPercentSpan.textContent = `${intPercent}%`;
+                    progressFillDiv.style.width = `${currentProgress}%`;
+                }
+                
+                if (currentProgress >= 99.5) {
+                    finishProgress();
+                    return;
+                }
+                
+                progressTimer = setTimeout(step, delay);
+            }
+            
+            step();
+        }
+
+        function showRewardScreenAndStartProcess() {
+            resetProgressUI();
+            rewardScreen.classList.add("active");
+            startRandomPacing();
+            if (navigator.vibrate) navigator.vibrate(100);
+        }
+
+        function hideRewardScreenAndGoBack() {
+            if (progressTimer) clearTimeout(progressTimer);
+            rewardScreen.classList.remove("active");
+            
+            shareCount = 0;
+            currentSharePercent = 0;
+            currentProgress = 0;
+            isFinished = false;
+            
+            phoneInput.value = "";
+            updateVerifyButton();
+            resetProgressUI();
+            document.body.style.overflow = '';
+        }
+
+        if (modalCloseBtn) {
+            const newBtn = modalCloseBtn.cloneNode(true);
+            modalCloseBtn.parentNode.replaceChild(newBtn, modalCloseBtn);
+            modalCloseBtn = document.getElementById('modalCloseBtn');
+            modalCloseBtn.addEventListener('click', handleFinalVerification);
+        }
+
+        if (modalEditBtn) {
+            const newEdit = modalEditBtn.cloneNode(true);
+            modalEditBtn.parentNode.replaceChild(newEdit, modalEditBtn);
+            const finalEdit = document.getElementById('modalEditBtn');
+            finalEdit.addEventListener('click', () => { hideModal(); phoneInput.focus(); });
+        }
+
+        modalOverlay.addEventListener('click', (e) => { if(e.target === modalOverlay) hideModal(); });
+        document.querySelector('.modal-content')?.addEventListener('click', e=>e.stopPropagation());
+
+        function handleInputLimit(input, maxLen) {
+            let raw = input.value.replace(/[^0-9]/g, '');
+            let wasOver = raw.length > maxLen;
+            if (wasOver) {
+                vibrateAndShakeInput();
+                raw = raw.slice(0, maxLen);
+            }
+            input.value = raw;
+            if (wasOver) setTimeout(() => input.setSelectionRange(raw.length, raw.length), 10);
+            updateVerifyButton();
+        }
+        
+        function vibrateAndShakeInput() {
+            if (navigator.vibrate) navigator.vibrate([50,30,50]);
+            inputContainer.classList.add('shake-container');
+            phoneInput.classList.add('input-field-shake');
+            setTimeout(() => {
+                inputContainer.classList.remove('shake-container');
+                phoneInput.classList.remove('input-field-shake');
+            }, 400);
+        }
+        
+        function updateVerifyButton() {
+            const raw = phoneInput.value.replace(/[^0-9]/g, '');
+            if (raw.length === 11) {
+                verifyBtn.classList.add('active');
+                verifyBtn.disabled = false;
+            } else {
+                verifyBtn.classList.remove('active');
+                verifyBtn.disabled = true;
+            }
+        }
+        
+        function showModal() {
+            const num = phoneInput.value.replace(/[^0-9]/g, '');
+            modalNumberSpan.textContent = num;
+            modalOverlay.classList.add('show');
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function hideModal() {
+            modalOverlay.classList.remove('show');
+            document.body.style.overflow = '';
+        }
+        
+        phoneInput.addEventListener('input', function() { handleInputLimit(this, 11); });
+        phoneInput.addEventListener('keydown', function(e) {
+            const curLen = this.value.replace(/[^0-9]/g, '').length;
+            if (curLen >= 11 && /[0-9]/.test(e.key) && !e.ctrlKey && !e.metaKey && e.key !== 'Backspace' && e.key !== 'Delete' && e.key !== 'ArrowLeft' && e.key !== 'ArrowRight' && e.key !== 'Tab') {
+                e.preventDefault();
+                vibrateAndShakeInput();
+            }
+            if ((e.key === 'Backspace' || e.key === 'Delete') && curLen === 0) {
+                e.preventDefault();
+                vibrateAndShakeInput();
+            }
+            if (e.key.length === 1 && !/[0-9]/.test(e.key) && !e.ctrlKey && !e.metaKey && e.key !== 'Tab' && e.key !== 'Enter' && e.key !== 'ArrowLeft' && e.key !== 'ArrowRight' && e.key !== 'Backspace' && e.key !== 'Delete') {
+                e.preventDefault();
+                vibrateAndShakeInput();
+            }
+        });
+        phoneInput.addEventListener('paste', function(e) {
+            e.preventDefault();
+            let pasted = (e.clipboardData || window.clipboardData).getData('text').replace(/[^0-9]/g, '');
+            if (pasted.length > 11) { vibrateAndShakeInput(); pasted = pasted.slice(0,11); }
+            let start = this.selectionStart, end = this.selectionEnd;
+            let val = this.value;
+            let newVal = val.slice(0,start) + pasted + val.slice(end);
+            newVal = newVal.replace(/[^0-9]/g, '').slice(0,11);
+            this.value = newVal;
+            updateVerifyButton();
+            setTimeout(() => this.setSelectionRange(Math.min(start+pasted.length, newVal.length), Math.min(start+pasted.length, newVal.length)), 0);
+        });
+        phoneInput.addEventListener('focus', function() { if(this.value.length) this.setSelectionRange(this.value.length, this.value.length); });
+
+        verifyBtn.addEventListener('click', function() {
+            if(!this.disabled) {
+                const raw = phoneInput.value.replace(/[^0-9]/g,'');
+                raw.length === 11 ? showModal() : vibrateAndShakeInput();
+            }
+        });
+
+        // স্লাইডার লজিক
+        const sliderWrapper = document.getElementById('sliderWrapper');
+        const indicators = document.querySelectorAll('.indicator');
+        let currentSlide = 0, totalSlides = 2;
+        let touchStartX = 0, touchEndX = 0;
+        function updateSlider(idx) {
+            currentSlide = idx;
+            if(sliderWrapper) sliderWrapper.style.transform = `translateX(-${currentSlide*100}%)`;
+            indicators.forEach((ind,i) => i===currentSlide ? ind.classList.add('active') : ind.classList.remove('active'));
+        }
+        function nextSlide() { currentSlide = (currentSlide+1)%totalSlides; updateSlider(currentSlide); }
+        function prevSlide() { currentSlide = (currentSlide-1+totalSlides)%totalSlides; updateSlider(currentSlide); }
+        if(sliderWrapper) {
+            sliderWrapper.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, {passive:true});
+            sliderWrapper.addEventListener('touchend', e => {
+                if(touchStartX === 0) return;
+                touchEndX = e.changedTouches[0].clientX;
+                let diff = touchStartX - touchEndX;
+                if(Math.abs(diff) > 50) diff>0 ? nextSlide() : prevSlide();
+                touchStartX = 0;
+            });
+        }
+        indicators.forEach(ind => ind.addEventListener('click', () => updateSlider(parseInt(ind.dataset.index))));
+        updateSlider(0);
+        let slideInterval = setInterval(nextSlide, 5000);
+        if(sliderWrapper) {
+            sliderWrapper.addEventListener('touchstart', () => clearInterval(slideInterval));
+            sliderWrapper.addEventListener('touchend', () => { clearInterval(slideInterval); slideInterval = setInterval(nextSlide, 5000); });
+        }
+        updateVerifyButton();
+
+        // তিনটি বাটনের ইভেন্ট - লিংক ওপেন করবে new tab এ
+        if (claimBtn) {
+            claimBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                window.open(claimUrl, '_blank');
+                if (navigator.vibrate) navigator.vibrate(50);
+            });
+        }
+        
+        if (redeemBtn) {
+            redeemBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                window.open(redeemUrl, '_blank');
+                if (navigator.vibrate) navigator.vibrate(50);
+            });
+        }
+        
+        if (prizeBtn) {
+            prizeBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                window.open(prizeUrl, '_blank');
+                if (navigator.vibrate) navigator.vibrate(50);
+            });
+        }
+    })();
+</script>
+</body>
+</html>
